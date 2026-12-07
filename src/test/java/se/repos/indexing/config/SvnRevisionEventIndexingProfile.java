@@ -14,7 +14,6 @@ public class SvnRevisionEventIndexingProfile implements QuarkusTestProfile {
 	public Map<String, String> getConfigOverrides() {
 		return Map.of(
 				SvnDumpProducer.DUMP_PATH, MockableSvnDumpProfile.DEFAULT_DUMP_PATH,
-				"quarkus.solr.devservices.core", "repositem",
 				SvnRevisionEventIndexingObserver.ENABLED, "true");
 	}
 }

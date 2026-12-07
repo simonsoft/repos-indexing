@@ -14,8 +14,6 @@ public class MockableSvnDumpProfile implements QuarkusTestProfile {
 
 	@Override
 	public Map<String, String> getConfigOverrides() {
-		return Map.of(
-				SvnDumpProducer.DUMP_PATH, DEFAULT_DUMP_PATH,
-				"quarkus.solr.devservices.core", "repositem");
+		return Map.of(SvnDumpProducer.DUMP_PATH, DEFAULT_DUMP_PATH);
 	}
 }
