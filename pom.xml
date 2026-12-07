@@ -67,11 +67,13 @@
 			<groupId>se.simonsoft</groupId>
 			<artifactId>quarkus-svn-extension</artifactId>
 			<version>1.0-PR12-SNAPSHOT</version>
+			<scope>test</scope>
 		</dependency>
 		<dependency>
 			<groupId>se.simonsoft</groupId>
 			<artifactId>quarkus-solr-extension</artifactId>
 			<version>1.0-PR3-SNAPSHOT</version>
+			<scope>test</scope>
 		</dependency>
 		<dependency>
 			<groupId>se.simonsoft</groupId>
