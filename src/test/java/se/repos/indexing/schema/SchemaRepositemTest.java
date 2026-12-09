@@ -15,15 +15,13 @@ import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.common.SolrDocument;
 import org.apache.solr.common.SolrDocumentList;
 import org.apache.solr.common.SolrInputDocument;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.*;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.TestProfile;
-import jakarta.inject.Inject;
-import jakarta.inject.Named;
+import se.repos.indexing.config.IndexingDevServicesTest;
 import se.repos.indexing.config.SolrRepositemProfile;
 import se.repos.indexing.item.HandlerPathinfo;
 import se.repos.indexing.item.IndexingItemProgress;
@@ -36,16 +34,11 @@ import se.simonsoft.cms.item.indexing.IdStrategyDefault;
 
 @QuarkusTest
 @TestProfile(SolrRepositemProfile.class)
-public class SchemaRepositemTest {
+public class SchemaRepositemTest extends IndexingDevServicesTest {
 
-	@Inject
-	@Named("repositem")
-	SolrClient repositem;
-
-	@AfterEach
-	public void clearIndex() throws SolrServerException, IOException {
-		repositem.deleteByQuery("*:*");
-		repositem.commit();
+	@Override
+	protected boolean requiresSvn() {
+		return false;
 	}
 	
 	@SuppressWarnings("unused")

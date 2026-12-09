@@ -19,16 +19,13 @@ import java.util.HashMap;
 import jakarta.enterprise.context.control.ActivateRequestContext;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
-import jakarta.inject.Named;
 
-import org.apache.solr.client.solrj.SolrClient;
 import org.apache.solr.client.solrj.SolrQuery;
 import org.apache.solr.client.solrj.SolrQuery.ORDER;
 import org.apache.solr.client.solrj.SolrServerException;
 import org.apache.solr.client.solrj.response.QueryResponse;
 import org.apache.solr.common.SolrDocumentList;
 import org.apache.solr.common.SolrInputDocument;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.slf4j.Logger;
@@ -40,6 +37,7 @@ import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.TestProfile;
 
 import se.repos.indexing.ReposIndexing;
+import se.repos.indexing.config.IndexingDevServicesTest;
 import se.repos.indexing.config.MockableSvnDumpProfile;
 import se.repos.indexing.scheduling.IndexingSchedule;
 import se.simonsoft.cms.item.RepoRevision;
@@ -48,7 +46,7 @@ import se.simonsoft.svn.runtime.SvnDump;
 
 @QuarkusTest
 @TestProfile(MockableSvnDumpProfile.class)
-public class ReposIndexingPerRepositoryIntegrationTest {
+public class ReposIndexingPerRepositoryIntegrationTest extends IndexingDevServicesTest {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -57,10 +55,6 @@ public class ReposIndexingPerRepositoryIntegrationTest {
 
 	@Inject
 	IndexingSchedule schedule;
-
-	@Inject
-	@Named("repositem")
-	SolrClient repositem;
 
 	@Inject
 	Instance<ReposIndexingPerRepository> indexingInstances;
@@ -75,12 +69,6 @@ public class ReposIndexingPerRepositoryIntegrationTest {
 		return split[split.length-1];
 	}
 
-	@AfterEach
-	public void clearRepositem() throws SolrServerException, IOException {
-		repositem.deleteByQuery("*:*");
-		repositem.commit();
-	}
-	
 	@Test
 	@ActivateRequestContext
 	public void testMarkItemHead() throws SolrServerException, IOException {
